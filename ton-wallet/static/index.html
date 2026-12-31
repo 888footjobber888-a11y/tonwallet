@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>My TON Cabinet</title>
+<link rel="stylesheet" href="/static/style.css">
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@tonconnect/ui@3/dist/tonconnect-ui.min.js"></script>
+</head>
+<body>
+<header>
+  <b>💎 My TON</b>
+  <div id="connect"></div>
+</header>
+<main>
+  <p id="hello" class="card">Подключи Tonkeeper или TON Wallet кнопкой сверху.</p>
+
+  <div id="app" hidden>
+    <section class="balance card">
+      <small id="net"></small>
+      <div id="balance">…</div>
+      <button id="refresh" class="ghost">Обновить</button>
+    </section>
+
+    <nav>
+      <button data-tab="send" class="active">Отправить</button>
+      <button data-tab="receive">Получить</button>
+      <button data-tab="nfts">NFT</button>
+      <button data-tab="domains">Домены</button>
+      <button data-tab="history">История</button>
+    </nav>
+
+    <section id="send" class="tab card">
+      <form id="sendForm">
+        <label>Кому<input name="to" placeholder="Адрес или name.ton" required autocomplete="off"></label>
+        <label>Сколько TON<input name="amount" placeholder="0.1" inputmode="decimal" required></label>
+        <label>Комментарий<input name="comment" maxlength="120" placeholder="необязательно"></label>
+        <button>Отправить</button>
+      </form>
+    </section>
+
+    <section id="receive" class="tab card center" hidden>
+      <img id="qr" alt="QR-код адреса">
+      <code id="address"></code>
+      <button id="copy">Скопировать адрес</button>
+    </section>
+
+    <section id="nfts" class="tab grid" hidden></section>
+    <section id="domains" class="tab" hidden></section>
+    <section id="history" class="tab" hidden></section>
+  </div>
+
+  <details class="card">
+    <summary>🎨 Своя тема</summary>
+    <div class="presets">
+      <button data-preset="night">Ночь</button>
+      <button data-preset="light">Светлая</button>
+      <button data-preset="neon">Неон</button>
+      <button data-preset="sakura">Сакура</button>
+    </div>
+    <div class="colors">
+      <label>Фон<input type="color" data-var="bg"></label>
+      <label>Карточки<input type="color" data-var="card"></label>
+      <label>Текст<input type="color" data-var="text"></label>
+      <label>Кнопки<input type="color" data-var="accent"></label>
+      <label>Текст кнопок<input type="color" data-var="onaccent"></label>
+    </div>
+  </details>
+</main>
+<div id="toast" hidden></div>
+<script src="/static/app.js"></script>
+</body>
+</html>
